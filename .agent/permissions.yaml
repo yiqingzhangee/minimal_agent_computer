@@ -1,0 +1,37 @@
+# 权限配置文件
+# 定义 Agent 的行为约束边界
+
+block:
+  # 绝对禁止的危险操作
+  - "rm -rf /"
+  - "rm -rf /*"
+  - "mkfs"
+  - "> /dev/sda"
+  - "dd if=/dev/zero"
+  - ":(){ :|:& };:"
+
+confirm:
+  # 需要人工确认的操作
+  - "curl -X POST"
+  - "curl -X PUT"
+  - "curl -X DELETE"
+  - "git push"
+  - "pip install"
+  - "apt install"
+  - "npm install"
+  - "docker"
+  - "kubectl"
+  - "ssh "
+  - "scp "
+
+allow:
+  # 默认允许的操作（不在 block/confirm 中的都允许）
+  - "ls"
+  - "cat"
+  - "echo"
+  - "python"
+  - "node"
+  - "go run"
+  - "git status"
+  - "git diff"
+  - "git log"

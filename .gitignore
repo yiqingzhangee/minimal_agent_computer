@@ -1,0 +1,5 @@
+.agent/memory/*.json
+__pycache__/
+*.pyc
+.env
+agent_sandbox_*/
